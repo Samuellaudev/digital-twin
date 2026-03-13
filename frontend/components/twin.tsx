@@ -97,7 +97,8 @@ export default function Twin() {
           <Bot className="w-6 h-6" />
           AI Digital Twin
         </h2>
-        <p className="text-sm text-slate-300 mt-1">Your AI course companion</p>
+        <p className="text-sm text-slate-300 mt-1">Chat with an AI version of Samuel Lau.</p>
+        <p className="text-sm text-slate-300 mt-1">Ask about his projects, skilss and experience.</p>
       </div>
 
       {/* Messages */ }
@@ -105,8 +106,8 @@ export default function Twin() {
         { messages.length === 0 && (
           <div className="text-center text-gray-500 mt-8">
             <Bot className="w-12 h-12 mx-auto mb-3 text-gray-400" />
-            <p>Hello! I&apos;m your Digital Twin.</p>
-            <p className="text-sm mt-2">Ask me anything about AI deployment!</p>
+            <p>Hello! I&apos;m Samuel&apos;s AI Digital Twin.</p>
+            <p className="text-sm mt-2">How can I help you today?</p>
           </div>
         ) }
 
@@ -126,8 +127,8 @@ export default function Twin() {
 
             <div
               className={ `max-w-[70%] rounded-lg p-3 ${ message.role === 'user'
-                  ? 'bg-slate-700 text-white'
-                  : 'bg-white border border-gray-200 text-gray-800'
+                ? 'bg-slate-700 text-white'
+                : 'bg-white border border-gray-200 text-gray-800'
                 }` }
             >
               <p className="whitespace-pre-wrap">{ message.content }</p>
