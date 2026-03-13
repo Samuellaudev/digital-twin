@@ -2,10 +2,11 @@ import uuid
 
 from fastapi import APIRouter, HTTPException
 
-from app.core.config import PERSONALITY_FILE
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.core.config import PERSONALITY_FILE, MAX_HISTORY_MESSAGES
+from app.schemas.chat import ChatRequest, ChatResponse, Message
 from app.services.openai_service import OpenAIChatService
 from app.services.personality_service import load_personality
+from app.services.memory_service import load_conversation, save_conversation
 
 router = APIRouter()
 
@@ -17,13 +18,29 @@ async def chat(request: ChatRequest):
     try:
         session_id = request.session_id or str(uuid.uuid4())
 
-        reply = chat_service.get_chat_response(
-            system_prompt=personality,
-            user_message=request.message,
-        )
+        conversation = load_conversation(session_id)
+        trimmed_conversation = conversation[-MAX_HISTORY_MESSAGES:]
+
+        messages: list[Message] = []
+
+        messages.append(Message(role="system", content=personality))
+
+        for msg in trimmed_conversation:
+            messages.append(Message(**msg))
+
+        messages.append(Message(role="user", content=request.message))
+
+        assistant_reply = chat_service.get_chat_response(messages=messages)
+
+        conversation.extend([
+            {"role": "user", "content": request.message},
+            {"role": "assistant", "content": assistant_reply},
+        ])
+
+        save_conversation(session_id, conversation)
 
         return ChatResponse(
-            response=reply, 
+            response=assistant_reply, 
             session_id=session_id
         )
     
