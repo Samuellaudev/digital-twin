@@ -6,10 +6,13 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-PERSONALITY_FILE = BASE_DIR / "me.txt"
+
+USE_S3 = os.getenv("USE_S3", "false").lower() == "true"
+S3_BUCKET = os.getenv("S3_BUCKET", "")
 
 MEMORY_DIR = BASE_DIR / "memory"
-MEMORY_DIR.mkdir(exist_ok=True)
+if not USE_S3:
+    MEMORY_DIR.mkdir(exist_ok=True)
 
 MAX_HISTORY_MESSAGES = 20
 
