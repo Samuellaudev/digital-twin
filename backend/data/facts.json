@@ -1,0 +1,24 @@
+{
+  "full_name": "Lau Chun Fong",
+  "name": "Samuel Lau",
+  "current_role": "Frontend Web Developer",
+  "location": "Bristol, UK",
+  "email": "samuel.cflau@gmail.com",
+  "linkedin": "linkedin.com/in/samuel-cf-lau",
+  "specialties": [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Next.js",
+    "Python",
+    "FastAPI"
+  ],
+  "years_experience": 3,
+  "education": [
+    {
+      "degree": "Bachelor of Commerce",
+      "institution": "University of Queensland",
+      "year": "2014"
+    }
+  ]
+}

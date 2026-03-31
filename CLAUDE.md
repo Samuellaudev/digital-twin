@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-An AI Digital Twin — a chat interface where visitors interact with an AI representation of Samuel Lau. The AI responds based on a personality/background defined in `backend/me.txt`.
+An AI Digital Twin — a chat interface where visitors interact with an AI representation of Samuel Lau. The AI responds based on personality/background data in `backend/data/`.
 
 ## Commands
 
@@ -33,7 +33,8 @@ Backend requires `OPENAI_API_KEY` in `backend/.env`.
 - `api/routes/chat.py` — chat endpoint; orchestrates memory, personality, and OpenAI services
 - `services/openai_service.py` — wraps OpenAI SDK (model: `gpt-4o-mini`)
 - `services/memory_service.py` — persists conversation history as JSON files in `backend/memory/` keyed by session UUID
-- `services/personality_service.py` — loads system prompt from `backend/me.txt`
+- `services/personality_service.py` — builds system prompt from data loaded by `data_service.py`
+- `services/data_service.py` — loads raw data files from `backend/data/` (LinkedIn PDF, facts JSON, style/summary TXT)
 - `core/config.py` — settings and CORS (allows `localhost:3000`)
 
 ### Frontend (`frontend/`)
