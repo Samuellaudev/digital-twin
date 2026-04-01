@@ -10,6 +10,9 @@ interface Message {
   timestamp: Date;
 }
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
+  || "https://tqcitwjae9.execute-api.eu-west-2.amazonaws.com";
+
 export default function Twin() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -40,7 +43,7 @@ export default function Twin() {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
+      const response = await fetch(`${ API_BASE_URL }/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
