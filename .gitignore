@@ -108,8 +108,15 @@ memory/
 lambda-deployment.zip
 lambda-package/
 
-
 # ==========================================
-# 8. Others
+# 8. TERRAFORM
 # ==========================================
-me.txt
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate.d/
+*.tfvars
+!terraform.tfvars
+!prod.tfvars
+*.tfvars.secret
