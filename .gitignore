@@ -119,4 +119,4 @@ terraform.tfstate.d/
 *.tfvars
 !terraform.tfvars
 !prod.tfvars
-*.tfvars.secret
+# *.tfvars.secret
